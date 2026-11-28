@@ -46,6 +46,7 @@ export interface MonographProject {
   primaryAlt: string;
   detailImages: [string, string];
   detailAlts: [string, string];
+  galleryImages?: { src: string; alt: string }[];
   engineeringNotes: string[];
   cadVariant: 'plan' | 'section' | 'axonometric';
   paginationIndex: 0 | 1 | 2;
@@ -160,12 +161,34 @@ export const MONOGRAPH_PROJECTS: MonographProject[] = [
     primaryAlt:
       'Elevated exterior architectural view of Surau Juasih Negeri Sembilan featuring three-tiered pyramidal standing-seam metal roof, fair-faced red brickwork, and perforated terracotta ventilation screens',
     detailImages: [
-      MONOGRAPH_IMAGES.surauJuasih,
-      MONOGRAPH_IMAGES.pitchedInterior,
+      '/assets/aistudio/surau-juasih/warm-tropical-courtyard-dusk.png',
+      '/assets/aistudio/surau-juasih/surau-juasih-01.png',
     ],
     detailAlts: [
-      'Surau Juasih Negeri Sembilan roof lantern and brick screen facade',
-      'Interior zenithal skylight daylight study',
+      'Warm tropical courtyard at dusk at Surau Juasih',
+      'Surau Juasih architectural exterior view',
+    ],
+    galleryImages: [
+      {
+        src: MONOGRAPH_IMAGES.surauJuasih,
+        alt: 'Surau Juasih Negeri Sembilan master exterior elevation',
+      },
+      {
+        src: '/assets/aistudio/surau-juasih/warm-tropical-courtyard-dusk.png',
+        alt: 'Warm tropical courtyard at dusk at Surau Juasih',
+      },
+      {
+        src: '/assets/aistudio/surau-juasih/surau-juasih-01.png',
+        alt: 'Surau Juasih exterior perspective view',
+      },
+      {
+        src: '/assets/aistudio/surau-juasih/surau-juasih-02.png',
+        alt: 'Surau Juasih architectural detail view',
+      },
+      {
+        src: '/assets/aistudio/surau-juasih/surau-juasih-03.png',
+        alt: 'Surau Juasih contextual architectural view',
+      },
     ],
     engineeringNotes: [
       'Three-tiered standing-seam metal pyramidal roof with deep eaves shields perimeter walls from tropical rainfall and solar heat gain.',

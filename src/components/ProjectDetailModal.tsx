@@ -17,9 +17,11 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
   allProjects,
 }) => {
   const [plateTab, setPlateTab] = useState<'primary' | 'detail-1' | 'detail-2' | 'cad'>('primary');
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
 
   useEffect(() => {
     setPlateTab('primary');
+    setActiveGalleryIndex(0);
   }, [project?.id]);
 
   useEffect(() => {
@@ -32,6 +34,16 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
   }, [project, onClose]);
 
   if (!project) return null;
+
+  const galleryImages =
+    project.galleryImages && project.galleryImages.length > 0
+      ? project.galleryImages
+      : [
+          { src: project.primaryImage, alt: project.primaryAlt },
+          { src: project.detailImages[0], alt: project.detailAlts[0] },
+          { src: project.detailImages[1], alt: project.detailAlts[1] },
+        ];
+  const activeGalleryImage = galleryImages[activeGalleryIndex] ?? galleryImages[0];
 
   const currentIdx = allProjects.findIndex((p) => p.id === project.id);
   const prevProject =
@@ -75,8 +87,8 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             <div className="aspect-[16/10] w-full bg-[#FFFFFF] border border-[#E0E0E0] overflow-hidden">
               {plateTab === 'primary' && (
                 <StudioImage
-                  src={project.primaryImage}
-                  alt={project.primaryAlt}
+                  src={activeGalleryImage.src}
+                  alt={activeGalleryImage.alt}
                   fallbackTitle={project.name}
                   className={`w-full h-full object-cover ${
                     project.preserveColor ? '' : 'mono-plate'
@@ -107,6 +119,50 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 />
               )}
             </div>
+
+            {project.galleryImages && project.galleryImages.length > 0 && (
+              <div className="mt-4 border border-[#E0E0E0] bg-[#FFFFFF] p-4">
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <p className="font-mono-label text-[10px] tracking-[0.1em] uppercase text-[#666666]">
+                    IMAGE GALLERY · ALL VIEWS
+                  </p>
+                  <span className="font-mono-label text-[10px] tracking-[0.08em] text-[#666666]">
+                    {activeGalleryIndex + 1} / {galleryImages.length}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                  {galleryImages.map((image, idx) => {
+                    const isActive = idx === activeGalleryIndex;
+                    return (
+                      <button
+                        key={`${image.src}-${idx}`}
+                        type="button"
+                        onClick={() => {
+                          setPlateTab('primary');
+                          setActiveGalleryIndex(idx);
+                        }}
+                        className={`group relative aspect-[4/3] overflow-hidden border bg-[#F4F4F4] cursor-pointer ${
+                          isActive ? 'border-[#111111]' : 'border-[#E0E0E0] hover:border-[#111111]'
+                        }`}
+                        aria-label={`Display ${project.name} image ${idx + 1}`}
+                      >
+                        <StudioImage
+                          src={image.src}
+                          alt={image.alt}
+                          fallbackTitle={`${project.indexCode} VIEW ${idx + 1}`}
+                          className={`w-full h-full object-cover ${
+                            project.preserveColor ? '' : 'mono-plate'
+                          }`}
+                        />
+                        <span className="absolute left-1.5 top-1.5 bg-[#FFFFFF]/90 px-1.5 py-0.5 font-mono-label text-[9px] tracking-[0.06em] text-[#111111] border border-[#E0E0E0]">
+                          {idx === 0 ? 'MASTER' : `0${idx}`}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* Plate Switcher Controls */}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3">

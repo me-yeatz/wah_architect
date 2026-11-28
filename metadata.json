@@ -1,0 +1,8 @@
+{
+  "name": "wah_architect",
+  "description": "Neo-Brutalist & Swiss Editorial Architecture Firm Portfolio showcasing built works, structural blueprints, and spatial design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

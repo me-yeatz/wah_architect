@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@utility vertical-ccw-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@layer base {
+  :root {
+    --swiss-white: #FFFFFF;
+    --swiss-offwhite: #F4F4F4;
+    --swiss-charcoal: #141414;
+    --swiss-ink: #111111;
+    --swiss-slate: #666666;
+    --swiss-rule: #E0E0E0;
+  }
+
+  * {
+    border-radius: 0px !important;
+  }
+
+  html {
+    background-color: #FFFFFF;
+    color: #111111;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FFFFFF;
+    color: #111111;
+  }
+}
+
+.font-editorial {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp architectural grayscale-to-contrast photo hover */
+.mono-plate {
+  filter: grayscale(100%) contrast(1.06);
+  transition: filter 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .mono-plate,
+.mono-plate:hover {
+  filter: grayscale(100%) contrast(1.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mono-plate {
+    transition: none;
+  }
+}
